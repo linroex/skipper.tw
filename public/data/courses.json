@@ -1573,6 +1573,62 @@
       "contact": "Line：mikistudio",
       "description": "確定開課；精緻小班制，每班最多 4 人，整天操作。學科隨時免費複習、術科缺員免費遞補（終身學習制）。",
       "url": "https://www.facebook.com/permalink.php?story_fbid=1578463147632615&id=100064068334254"
+    },
+    {
+      "id": 116,
+      "title": "ASA 101 帆船基礎課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-10-02",
+      "endDate": "2026-10-04",
+      "location": "高雄茄萣興達港",
+      "price": 25000,
+      "contact": "Line：mikistudio",
+      "description": "時間 9:00–17:00。含美國 ASA 101 證照。價格含場地費、保險費、教練工時費、ASA 執照費、原版簡體中文書籍、租船費，不含來回興達港的交通與食宿；三科一起報名另有優惠。",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1548184010660529&id=100064068334254"
+    },
+    {
+      "id": 117,
+      "title": "ASA 101 帆船基礎課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-10-09",
+      "endDate": "2026-10-11",
+      "location": "高雄茄萣興達港",
+      "price": 25000,
+      "contact": "Line：mikistudio",
+      "description": "國慶連假場。時間 9:00–17:00。含美國 ASA 101 證照。價格含場地費、保險費、教練工時費、ASA 執照費、原版簡體中文書籍、租船費，不含來回興達港的交通與食宿；三科一起報名另有優惠。",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1548184010660529&id=100064068334254"
+    },
+    {
+      "id": 118,
+      "title": "ASA 103 沿岸巡航課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-10-16",
+      "endDate": "2026-10-18",
+      "location": "高雄茄萣興達港",
+      "price": 25000,
+      "contact": "Line：mikistudio",
+      "description": "一人報名即開課。需先具備 ASA 101；行程含興達港到安平的航行。時間 9:00–17:00。含美國 ASA 103 證照。價格含場地費、保險費、教練工時費、ASA 執照費、原版簡體中文書籍、租船費，不含來回興達港的交通與食宿；三科一起報名另有優惠。",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1548184010660529&id=100064068334254"
+    },
+    {
+      "id": 119,
+      "title": "ASA 105 地文導航課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-10-24",
+      "endDate": "2026-10-25",
+      "location": "高雄茄萣興達港",
+      "price": 15000,
+      "contact": "Line：mikistudio",
+      "description": "兩天皆為教室課程，一人即開課（保證開課）。學會看海圖、推算航線與潮流，適合進階玩家與打算考帆船教練的人。含美國 ASA 105 證照（原版美國海圖）。價格含場地費、保險費、教練工時費、ASA 執照費、原版簡體中文書籍、租船費，不含來回興達港的交通與食宿；三科一起報名另有優惠。",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1548184010660529&id=100064068334254"
     }
   ]
 }
