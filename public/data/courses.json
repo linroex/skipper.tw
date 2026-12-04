@@ -1475,6 +1475,45 @@
       "price": null,
       "contact": "請洽詢學校",
       "url": "https://www.lohasocean.com"
+    },
+    {
+      "id": 109,
+      "title": "ASA 105 地文導航課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-13",
+      "location": "高雄茄萣",
+      "price": null,
+      "contact": "Line：mikistudio",
+      "description": "保證開課。學科隨時免費複習、術科缺員免費遞補（終身學習制）。"
+    },
+    {
+      "id": 110,
+      "title": "ASA 103 沿岸巡航課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "location": "高雄茄萣",
+      "price": null,
+      "contact": "Line：mikistudio",
+      "description": "滿 3 人開課。學科隨時免費複習、術科缺員免費遞補（終身學習制）。"
+    },
+    {
+      "id": 111,
+      "title": "ASA 101 帆船基礎課程",
+      "organization": "ASA",
+      "unit": "台灣帆船學校",
+      "region": "南台灣",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-27",
+      "location": "高雄茄萣",
+      "price": null,
+      "contact": "Line：mikistudio",
+      "description": "保證開課；精緻小班制，每班僅 4 人，保證整天操作。學科隨時免費複習、術科缺員免費遞補（終身學習制）。"
     }
   ]
 }

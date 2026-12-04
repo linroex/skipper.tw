@@ -122,6 +122,16 @@
       },
       "certs": [],
       "locations": ["台南"]
+    },
+    {
+      "id": "taiwansailingschool",
+      "name": "台灣帆船學校",
+      "shortName": "台灣帆船學校",
+      "type": "school",
+      "description": "高雄茄萣的 ASA 帆船學校，精緻小班制（101 每班僅 4 人）與終身學習制",
+      "links": {},
+      "certs": ["ASA"],
+      "locations": ["高雄茄萣"]
     }
   ]
 }
