@@ -61,18 +61,35 @@
         <div class="mb-4">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-bold text-ink">相關課程</h2>
-            <button
-              v-if="school.pastCourses.length > 0"
-              @click="showPastCourses = !showPastCourses"
-              :class="[
-                'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap',
-                showPastCourses ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
-              ]"
-            >
-              {{ showPastCourses ? '含過去課程' : '顯示過去課程' }}（{{ school.pastCourses.length }}）
-            </button>
           </div>
           
+          <!-- 年份：有歷史課程時，以「尚未結束」與各年度分頁，避免歷年課程混在一起 -->
+          <div v-if="school.pastCourses.length > 0" class="overflow-x-auto whitespace-nowrap -mx-4 px-4 pb-3">
+            <div class="flex gap-2 inline-flex">
+              <button
+                v-if="school.courses.length > 0"
+                @click="selectedCourseView = 'upcoming'"
+                :class="[
+                  'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                  courseView === 'upcoming' ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
+                ]"
+              >
+                尚未結束（{{ school.courses.length }}）
+              </button>
+              <button
+                v-for="group in pastCourseYears"
+                :key="group.year"
+                @click="selectedCourseView = group.year"
+                :class="[
+                  'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                  courseView === group.year ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
+                ]"
+              >
+                {{ group.year }} 年（{{ group.courses.length }}）
+              </button>
+            </div>
+          </div>
+
           <!-- 課程篩選器 -->
           <div class="space-y-3">
             <!-- 第一列：認證類型篩選 -->
@@ -131,11 +148,10 @@
 
         <ResponsiveTable
           :items="filteredCourses"
-          :row-class="(course) => (isPastCourse(course) ? 'opacity-60' : '')"
           :headers="[ '日期', '課程名稱', '認證', '地點', '價格', '聯絡' ]"
           :title-key="'title'"
           :header-extra="{
-            render: (course) => formatItemDate(course),
+            render: (course) => formatCourseDate(course),
             tagRender: (course) => course.organization,
             tagClass: 'bg-secondary text-paper text-xs px-2 py-1 rounded'
           }"
@@ -145,7 +161,7 @@
             { key: 'price', label: '價格', render: (course) => formatCoursePrice(course) },
             { key: 'contact', label: '聯絡' }
           ]"
-          :empty-message="showPastCourses ? '暫無相關課程' : '目前沒有進行中的課程'"
+          empty-message="暫無相關課程"
         />
       </div>
 
@@ -452,16 +468,40 @@ const currentCourseCodes = computed(() => {
   return getCourseCodesForCert(selectedCert.value)
 })
 
-// 課程列表：預設只列尚未結束的；開啟「顯示過去課程」後，過去的接在後面（新到舊、變淡）
-const showPastCourses = ref(false)
-const pastCourseIds = computed(() => new Set((school.value?.pastCourses || []).map(c => c.id)))
-const isPastCourse = (course) => pastCourseIds.value.has(course.id)
+// 課程列表以分頁呈現：「尚未結束」或某一年度的歷史課程（年度內依日期由早到晚）
+const pastCourseYears = computed(() => {
+  const byYear = new Map()
+  ;(school.value?.pastCourses || []).forEach(course => {
+    const year = parseDate(course.startDate).getFullYear()
+    if (!byYear.has(year)) byYear.set(year, [])
+    byYear.get(year).push(course)
+  })
+  return [...byYear.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, items]) => ({ year, courses: [...items].sort((a, b) => parseDate(a.startDate) - parseDate(b.startDate)) }))
+})
+
+// null 表示尚未選過：有進行中的課程就看進行中，否則直接看最近一年
+const selectedCourseView = ref(null)
+const courseView = computed(() => {
+  const view = selectedCourseView.value
+  if (view === 'upcoming' && school.value?.courses.length) return 'upcoming'
+  if (pastCourseYears.value.some(group => group.year === view)) return view
+  return school.value?.courses.length ? 'upcoming' : (pastCourseYears.value[0]?.year ?? 'upcoming')
+})
+
+// 歷史課程與跨年度課程的日期前面加上年份
+const formatCourseDate = (course) => {
+  const year = parseDate(course.startDate).getFullYear()
+  const text = formatItemDate(course)
+  return courseView.value !== 'upcoming' || year !== new Date().getFullYear() ? `${year} ${text}` : text
+}
 
 const filteredCourses = computed(() => {
   if (!school.value) return []
-  const visible = showPastCourses.value
-    ? [...school.value.courses, ...school.value.pastCourses]
-    : school.value.courses
+  const visible = courseView.value === 'upcoming'
+    ? school.value.courses
+    : pastCourseYears.value.find(group => group.year === courseView.value)?.courses || []
   return applyCourseFilters(visible)
 })
 
