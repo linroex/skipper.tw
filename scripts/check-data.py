@@ -218,7 +218,7 @@ def check_activity_format(activities):
     
     issues = []
     valid_regions = ['北台灣', '中台灣', '南台灣', '東台灣']
-    valid_types = ['workshop', 'voyage', 'race', 'camp', 'social', 'seminar']
+    valid_types = ['workshop', 'member', 'voyage', 'race', 'camp', 'social', 'seminar']
     valid_audiences = ['public', 'members']
     valid_schedule_types = ['fixed', 'recurring', 'flexible']
     date_re = re.compile(r'^\d{4}-\d{2}-\d{2}$')

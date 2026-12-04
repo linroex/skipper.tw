@@ -54,7 +54,7 @@
 {
   "id": 50,
   "title": "帆船體驗課程",
-  "type": "workshop",       // workshop/voyage/camp/social/seminar（比賽請放 races.json）
+  "type": "workshop",       // workshop/member/voyage/camp/social/seminar（比賽請放 races.json）
   "unit": "學校或單位全名",   // 必須與 schools.json 的 name 完全匹配
   "region": "北台灣",        // 北台灣/中台灣/南台灣/東台灣
   "location": "台北",
@@ -153,6 +153,7 @@
 ### 活動類型
 
 - `workshop`: 體驗課程
+- `member`: 會員活動（僅限會員參加，例如俱樂部會員航訓；不會出現在首頁）
 - `voyage`: 航行（跟船出海、巡航、移泊、跨境航旅）
 - `camp`: 夏令營
 - `social`: 聯誼

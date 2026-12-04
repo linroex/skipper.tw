@@ -88,7 +88,7 @@ skipper.tw/
     {
       "id": 16,
       "title": "活動名稱",
-      "type": "workshop/voyage/race/camp/social/seminar",
+      "type": "workshop/member/voyage/camp/social/seminar",
       "unit": "主辦單位（須與 schools.json 的 name 完全一致）",
       "region": "北台灣/中台灣/南台灣/東台灣",
       "location": "地點名稱",
@@ -107,7 +107,7 @@ skipper.tw/
 ```
 
 **字段說明**:
-- `type`: 活動類型（`workshop` 體驗課程／`voyage` 航行／`camp` 夏令營／`social` 聯誼／`seminar` 講座）。**比賽不放在活動裡**，請放 `races.json`（見下）
+- `type`: 活動類型（`workshop` 體驗課程／`member` 會員活動（會員限定，首頁不顯示）／`voyage` 航行／`camp` 夏令營／`social` 聯誼／`seminar` 講座）。**比賽不放在活動裡**，請放 `races.json`（見下）
 - `conditions`: 參加條件（顯示用文字），取代舊的 `audience`／`prerequisites`
 - `schedule.type`: 排程型態
   - `fixed`：固定日期（`startDate`/`endDate`，單日兩者相同）
@@ -268,6 +268,7 @@ skipper.tw/
 {
   "types": [
     {"id": "workshop", "name": "體驗課程"},
+    {"id": "member", "name": "會員活動"},
     {"id": "voyage", "name": "航行"},
     {"id": "race", "name": "帆船賽事"},
     {"id": "camp", "name": "夏令營"},

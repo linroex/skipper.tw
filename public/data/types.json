@@ -1,6 +1,7 @@
 {
   "types": [
     {"id": "workshop", "name": "體驗課程"},
+    {"id": "member", "name": "會員活動"},
     {"id": "voyage", "name": "航行"},
     {"id": "race", "name": "帆船賽事"},
     {"id": "camp", "name": "夏令營"},

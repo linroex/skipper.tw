@@ -68,7 +68,7 @@ import { useHead } from '@unhead/vue'
 import { getActivities, getCourses, getSchools } from '../utils/data.js'
 import { getLocationOrder, getRegionOrder } from '../utils/location.js'
 import { formatItemDate, parseLocalDate } from '../utils/format.js'
-import { getTypeLabel, formatSchedule, getActivityStartDate, isUpcomingActivity } from '../utils/activity.js'
+import { getTypeLabel, formatSchedule, getActivityStartDate, isUpcomingActivity, isMemberOnly } from '../utils/activity.js'
 import ResponsiveTable from '../components/ResponsiveTable.vue'
 
 // SEO meta tags
@@ -127,17 +127,33 @@ const sortActivities = (a, b) => {
   return (getActivityStartDate(a) ?? 0) - (getActivityStartDate(b) ?? 0)
 }
 
+// 首頁每個單位最多出現一筆，避免整排都是同一個單位
+const pickOnePerUnit = (items, limit = 3) => {
+  const seen = new Set()
+  const picked = []
+  for (const item of items) {
+    if (seen.has(item.unit)) continue
+    seen.add(item.unit)
+    picked.push(item)
+    if (picked.length >= limit) break
+  }
+  return picked
+}
+
+// 會員專屬活動不放首頁
 const upcomingActivities = computed(() => {
-  return activities
-    .filter(isUpcomingActivity)
-    .sort(sortActivities)
-    .slice(0, 3)
+  return pickOnePerUnit(
+    activities
+      .filter(a => isUpcomingActivity(a) && !isMemberOnly(a))
+      .sort(sortActivities)
+  )
 })
 
 const featuredCourses = computed(() => {
-  return courses
-    .filter(isUpcoming)
-    .sort(sortByRegionLocationDate)
-    .slice(0, 3)
+  return pickOnePerUnit(
+    courses
+      .filter(c => isUpcoming(c) && !isMemberOnly(c))
+      .sort(sortByRegionLocationDate)
+  )
 })
 </script>

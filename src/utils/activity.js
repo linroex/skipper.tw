@@ -3,6 +3,7 @@ import { parseLocalDate, formatDateRange } from './format.js'
 // 活動類型標籤
 export const ACTIVITY_TYPE_LABELS = {
   workshop: '體驗',
+  member: '會員活動',
   voyage: '航行',
   race: '競賽',
   camp: '營隊',
@@ -14,6 +15,10 @@ export const getTypeLabel = (typeId) => ACTIVITY_TYPE_LABELS[typeId] || typeId |
 
 // 參加條件（顯示用文字，例如「6 歲以上」「非學員需 ASA 101」「會員限定」）
 export const getConditions = (activity) => activity?.conditions || []
+
+// 會員專屬活動（類型為會員活動，或參加條件註明會員限定）
+export const isMemberOnly = (item) =>
+  item?.type === 'member' || getConditions(item).some(c => c.includes('會員限定'))
 
 // 主辦單位類型標籤
 export const ORGANIZER_TYPE_LABELS = {

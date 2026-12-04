@@ -214,7 +214,7 @@
     {
       "id": 10,
       "title": "基礎航訓｜有限水域控制與離靠岸",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
@@ -256,7 +256,7 @@
     {
       "id": 12,
       "title": "基礎航訓｜遇浪駕駛技巧",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（河口水域）",
@@ -415,7 +415,7 @@
     {
       "id": 20,
       "title": "進階航訓｜外海航行實務",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（富貴角航段）",
@@ -455,7 +455,7 @@
     {
       "id": 22,
       "title": "基礎航訓｜有限水域控制與離靠岸",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭",
@@ -474,7 +474,7 @@
     {
       "id": 23,
       "title": "帆船航訓｜帆船巡航基礎實務",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
@@ -494,7 +494,7 @@
     {
       "id": 24,
       "title": "基礎航訓｜有限水域控制與離靠岸",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
@@ -513,7 +513,7 @@
     {
       "id": 25,
       "title": "進階航訓｜夜間巡航（大稻埕航段）",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（大稻埕航段）",
@@ -533,7 +533,7 @@
     {
       "id": 26,
       "title": "帆船航訓｜帆船巡航基礎實務",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
@@ -553,7 +553,7 @@
     {
       "id": 27,
       "title": "帆船航訓｜帆船巡航基礎實務",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
@@ -573,7 +573,7 @@
     {
       "id": 28,
       "title": "進階航訓｜有限水域控制與離靠岸",
-      "type": "workshop",
+      "type": "member",
       "unit": "海翼遊艇俱樂部",
       "region": "北台灣",
       "location": "八里大橋碼頭（下游航段）",
