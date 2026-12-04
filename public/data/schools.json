@@ -32,7 +32,9 @@
       "type": "school",
       "description": "北台灣地區資深帆船教學團隊",
       "links": {
-        "facebook": "https://www.facebook.com/p/海洋種子遊艇帆船學校-Seedmarine-Sailing-School-100088947261596/"
+        "website": "https://www.seedmarine.com",
+        "facebook": "https://www.facebook.com/p/海洋種子遊艇帆船學校-Seedmarine-Sailing-School-100088947261596/",
+        "instagram": "https://www.instagram.com/seedmarine_sailing_school/"
       },
       "certs": ["ASA"],
       "locations": ["基隆"]
