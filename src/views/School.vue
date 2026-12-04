@@ -169,22 +169,39 @@
       <div v-if="school.activities.length > 0 || school.pastActivities.length > 0">
         <div class="flex items-center justify-between gap-3 mb-2">
           <h2 class="text-xl font-bold text-ink">相關活動</h2>
-          <button
-            v-if="school.pastActivities.length > 0"
-            @click="showPastActivities = !showPastActivities"
-            :class="[
-              'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap',
-              showPastActivities ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
-            ]"
-          >
-            {{ showPastActivities ? '含過去活動' : '顯示過去活動' }}（{{ school.pastActivities.length }}）
-          </button>
+        </div>
+        <!-- 年份：與課程相同，歷史活動以年度分頁 -->
+        <div v-if="school.pastActivities.length > 0" class="overflow-x-auto whitespace-nowrap -mx-4 px-4 pb-2">
+          <div class="flex gap-2 inline-flex">
+            <button
+              v-if="school.activities.length > 0"
+              @click="selectedActivityView = 'upcoming'"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                activityView === 'upcoming' ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
+              ]"
+            >
+              進行中（{{ school.activities.length }}）
+            </button>
+            <button
+              v-for="group in pastActivityYears"
+              :key="group.year"
+              @click="selectedActivityView = group.year"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                activityView === group.year ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
+              ]"
+            >
+              {{ group.year }} 年（{{ group.activities.length }}）
+            </button>
+          </div>
         </div>
         <ul v-if="visibleActivities.length > 0" class="list-none m-0 p-0 max-w-2xl">
           <ActivityRow
             v-for="activity in visibleActivities"
             :key="activity.id"
             :activity="activity"
+            :show-year="activityView !== 'upcoming'"
           />
         </ul>
         <p v-else class="py-6 text-sm text-ink-faint">目前沒有進行中的活動</p>
@@ -375,13 +392,33 @@ const raceParticipation = computed(() => {
   }))
 })
 
-// 活動列表：預設只列進行中的；開啟「顯示過去活動」後，過去的接在後面
-const showPastActivities = ref(false)
+// 活動列表以分頁呈現：「進行中」或某一年度的歷史活動（年度內依日期由早到晚）
+const pastActivityYears = computed(() => {
+  const byYear = new Map()
+  ;(school.value?.pastActivities || []).forEach(activity => {
+    const year = getActivityStartDate(activity)?.getFullYear()
+    if (!year) return
+    if (!byYear.has(year)) byYear.set(year, [])
+    byYear.get(year).push(activity)
+  })
+  return [...byYear.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, items]) => ({ year, activities: [...items].sort((a, b) => getActivityStartDate(a) - getActivityStartDate(b)) }))
+})
+
+// null 表示尚未選過：有進行中的活動就看進行中，否則直接看最近一年
+const selectedActivityView = ref(null)
+const activityView = computed(() => {
+  const view = selectedActivityView.value
+  if (view === 'upcoming' && school.value?.activities.length) return 'upcoming'
+  if (pastActivityYears.value.some(group => group.year === view)) return view
+  return school.value?.activities.length ? 'upcoming' : (pastActivityYears.value[0]?.year ?? 'upcoming')
+})
+
 const visibleActivities = computed(() => {
   if (!school.value) return []
-  return showPastActivities.value
-    ? [...school.value.activities, ...school.value.pastActivities]
-    : school.value.activities
+  if (activityView.value === 'upcoming') return school.value.activities
+  return pastActivityYears.value.find(group => group.year === activityView.value)?.activities || []
 })
 
 useHead(computed(() => {

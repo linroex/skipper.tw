@@ -13,7 +13,9 @@
           'flex-none w-[76px] max-sm:w-[60px] text-sm max-sm:text-[13px] font-bold whitespace-nowrap tabular-nums',
           flexible ? 'text-ink-faint font-semibold' : 'text-primary'
         ]"
-      >{{ whenText }}</span>
+      >
+        <span v-if="showYear && year" class="block text-[11px] font-semibold text-ink-faint leading-tight">{{ year }}</span>{{ whenText }}
+      </span>
 
       <!-- 標題與副標 -->
       <span class="min-w-0 flex-1">
@@ -41,6 +43,7 @@ import { computed } from 'vue'
 import {
   isFlexible,
   isPastActivity,
+  getActivityStartDate,
   getConditions,
   formatWhenShort,
   getSubExtras,
@@ -51,11 +54,17 @@ const props = defineProps({
   activity: {
     type: Object,
     required: true
+  },
+  // 歷史清單用：在日期上方加註年份
+  showYear: {
+    type: Boolean,
+    default: false
   }
 })
 
 const flexible = computed(() => isFlexible(props.activity))
 const past = computed(() => isPastActivity(props.activity))
+const year = computed(() => getActivityStartDate(props.activity)?.getFullYear())
 const conditions = computed(() => getConditions(props.activity))
 const whenText = computed(() => formatWhenShort(props.activity))
 const price = computed(() => getPriceParts(props.activity))
