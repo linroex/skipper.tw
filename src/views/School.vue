@@ -57,10 +57,20 @@
       </div>
 
       <!-- 課程列表 -->
-      <div v-if="school.courses.length > 0 || allSchoolCourses.length > 0">
+      <div v-if="school.courses.length > 0 || school.pastCourses.length > 0">
         <div class="mb-4">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-bold text-ink">相關課程</h2>
+            <button
+              v-if="school.pastCourses.length > 0"
+              @click="showPastCourses = !showPastCourses"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap',
+                showPastCourses ? 'bg-ink text-paper border border-transparent' : 'bg-surface border border-line text-ink-soft hover:border-ink-faint'
+              ]"
+            >
+              {{ showPastCourses ? '含過去課程' : '顯示過去課程' }}（{{ school.pastCourses.length }}）
+            </button>
           </div>
           
           <!-- 課程篩選器 -->
@@ -121,6 +131,7 @@
 
         <ResponsiveTable
           :items="filteredCourses"
+          :row-class="(course) => (isPastCourse(course) ? 'opacity-60' : '')"
           :headers="[ '日期', '課程名稱', '認證', '地點', '價格', '聯絡' ]"
           :title-key="'title'"
           :header-extra="{
@@ -134,7 +145,7 @@
             { key: 'price', label: '價格', render: (course) => formatCoursePrice(course) },
             { key: 'contact', label: '聯絡' }
           ]"
-          empty-message="暫無相關課程"
+          :empty-message="showPastCourses ? '暫無相關課程' : '目前沒有進行中的課程'"
         />
       </div>
 
@@ -262,14 +273,21 @@ const schoolData = computed(() => {
   
   const schoolName = schoolInfo.name
   
-  // 過濾並排序課程（只顯示尚未結束的，按地區→地點→日期排序）
-  const schoolCourses = courses.value
-    .filter(c => c.unit === schoolName) // 只篩選該學校
-    .filter(c => {
-      const endDate = parseDate(c.endDate)
-      endDate.setHours(0, 0, 0, 0)
-      return endDate >= today // 只顯示尚未結束的課程
-    })
+  const unitCourses = courses.value.filter(c => c.unit === schoolName) // 只篩選該學校
+  const isEnded = (c) => {
+    const endDate = parseDate(c.endDate)
+    endDate.setHours(0, 0, 0, 0)
+    return endDate < today
+  }
+
+  // 已結束的課程另外放在 pastCourses，由「顯示過去課程」開關決定是否列出（新到舊）
+  const pastCourses = unitCourses
+    .filter(isEnded)
+    .sort((a, b) => parseDate(b.startDate) - parseDate(a.startDate))
+
+  // 尚未結束的課程，按地區→地點→日期排序
+  const schoolCourses = unitCourses
+    .filter(c => !isEnded(c))
     .sort((a, b) => {
       const regionDiff = getRegionOrder(a.region) - getRegionOrder(b.region)
       if (regionDiff !== 0) return regionDiff
@@ -303,6 +321,7 @@ const schoolData = computed(() => {
     shortName: schoolInfo.shortName,
     type: schoolInfo.type,
     courses: schoolCourses,
+    pastCourses,
     activities: schoolActivities,
     pastActivities,
     totalCourses: schoolCourses.length,
@@ -433,10 +452,17 @@ const currentCourseCodes = computed(() => {
   return getCourseCodesForCert(selectedCert.value)
 })
 
-// 篩選後的課程：只顯示未結束課程
+// 課程列表：預設只列尚未結束的；開啟「顯示過去課程」後，過去的接在後面（新到舊、變淡）
+const showPastCourses = ref(false)
+const pastCourseIds = computed(() => new Set((school.value?.pastCourses || []).map(c => c.id)))
+const isPastCourse = (course) => pastCourseIds.value.has(course.id)
+
 const filteredCourses = computed(() => {
   if (!school.value) return []
-  return applyCourseFilters(school.value.courses)
+  const visible = showPastCourses.value
+    ? [...school.value.courses, ...school.value.pastCourses]
+    : school.value.courses
+  return applyCourseFilters(visible)
 })
 
 const organizerTypeLabel = computed(() => getOrganizerTypeLabel(school.value?.type))
