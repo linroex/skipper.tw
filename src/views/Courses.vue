@@ -239,8 +239,9 @@ const matchesBasicFilters = (course) => {
 }
 
 const locations = computed(() => {
+  // 只列出目前看得到課程的縣市，避免點下去是空的
   const locationSet = new Set()
-  courses.value.forEach(course => {
+  courses.value.filter(matchesDateVisibility).forEach(course => {
     if (course.location) locationSet.add(course.location)
   })
   return Array.from(locationSet).sort((a, b) => getLocationOrder(a) - getLocationOrder(b))
@@ -288,6 +289,8 @@ const filteredCourses = computed(() => {
 const toggleShowPastCourses = () => {
   showPastCourses.value = !showPastCourses.value
   selectedMonth.value = ''
+  // 關閉過去課程後，原本選的縣市可能已沒有按鈕，需一併清除
+  if (!locations.value.includes(selectedLocation.value)) selectedLocation.value = ''
 }
 
 // 清除篩選的輔助函式
