@@ -36,7 +36,7 @@
   "region": "北台灣",  // 北台灣/中台灣/南台灣/東台灣
   "startDate": "2026-08-15",  // YYYY-MM-DD 格式
   "endDate": "2026-08-17",
-  "location": "台北",  // 詳細地點
+  "location": "台北",  // 只寫縣市（高雄、基隆…），會變成篩選按鈕；碼頭、港口寫在 description
   "unit": "學校全名",  // 必須與 schools.json 中的 name 完全匹配
   "price": 28000,  // 定價，需洽詢用 null（0 也視為需洽詢）
   "memberPrice": 25000,  // 選填，校友／學員優惠價；顯示為「$28,000・校友 $25,000」
@@ -104,7 +104,7 @@
     "line": "https://lin.ee/xxx"
   },
   "certs": ["ASA"],  // 沒有認證課程可留空陣列 []
-  "locations": ["地點"]
+  "locations": ["縣市"]
 }
 ```
 
