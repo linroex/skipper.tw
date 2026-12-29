@@ -1813,6 +1813,32 @@
       "contact": "Line：mikistudio",
       "description": "確定開課。船上設備操作實務與沿岸航行安全，適合已購船船長與熱愛航海者。每班最多 4 人。學員同課程學科終身免費複習，術科缺額免費遞補。",
       "url": "https://www.facebook.com/taiwansailing"
+    },
+    {
+      "id": 136,
+      "title": "ASA 101 基礎重型帆船課程",
+      "organization": "ASA",
+      "unit": "花蓮帆船學校 永遠天晴",
+      "region": "南台灣",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-17",
+      "location": "高雄",
+      "price": null,
+      "contact": "Line ID: 0953972451",
+      "url": "https://www.facebook.com/sailwithalwayssunshine/"
+    },
+    {
+      "id": 137,
+      "title": "ASA 103 沿岸航行課程",
+      "organization": "ASA",
+      "unit": "花蓮帆船學校 永遠天晴",
+      "region": "南台灣",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-31",
+      "location": "高雄－小琉球",
+      "price": null,
+      "contact": "Line ID: 0953972451",
+      "url": "https://www.facebook.com/sailwithalwayssunshine/"
     }
   ]
 }
