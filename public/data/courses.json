@@ -1825,7 +1825,8 @@
       "location": "高雄",
       "price": null,
       "contact": "Line ID: 0953972451",
-      "url": "https://www.facebook.com/sailwithalwayssunshine/"
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1222496620481280&id=100081628609054",
+      "description": "上課地點：高雄港第三船渠拾夏帆船基地，09:00–17:00。零基礎可參加，結合理論與海上實作，通過評量取得 ASA 101 認證。"
     },
     {
       "id": 137,
@@ -2037,6 +2038,20 @@
       "price": 28000,
       "contact": "02-2469-0662｜LINE：@dfx9845f",
       "url": "https://www.seedmarine.com/asa%E5%9C%8B%E9%9A%9B%E5%B8%86%E8%88%B9%E8%AA%B2%E7%A8%8B%E4%BB%8B%E7%B4%B9"
+    },
+    {
+      "id": 153,
+      "title": "ASA 101 基礎重型帆船課程",
+      "organization": "ASA",
+      "unit": "花蓮帆船學校 永遠天晴",
+      "region": "南台灣",
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-28",
+      "location": "高雄",
+      "price": null,
+      "contact": "Line ID: 0953972451",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=1222496620481280&id=100081628609054",
+      "description": "上課地點：高雄港第三船渠拾夏帆船基地，09:00–17:00。零基礎可參加，結合理論與海上實作，通過評量取得 ASA 101 認證。"
     }
   ]
 }
